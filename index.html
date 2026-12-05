@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinay Bhaskar Bonam | Software Engineer, data extraction and backend systems</title>
+<meta name="description" content="Software engineer in Hyderabad. I build and run large-scale web and mobile data extraction systems in Python on AWS, own the cloud account, and maintain a production LLM assistant.">
+<meta name="author" content="Vinay Bhaskar Bonam">
+<meta name="theme-color" content="#F6F2EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinay Bhaskar Bonam | Software Engineer">
+<meta property="og:description" content="Large-scale web and mobile data extraction, Python backends, AWS, and the servers underneath.">
+<meta property="og:url" content="https://vinaybonam.github.io/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="wordmark" href="#top" aria-label="Vinay Bhaskar Bonam, back to top">Vinay Bhaskar Bonam</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow rise" style="--d:0">Software Engineer <span class="sep" aria-hidden="true">/</span> Hyderabad, India</p>
+      <h1 class="rise" style="--d:1">I build large-scale data extraction systems, from the scraper to the <em>server rack</em>.</h1>
+      <p class="lede rise" style="--d:2">I work at Gamyam Infotech. I design the pipelines that collect web and mobile app data for international clients, own the company's AWS account, and built its private cloud.</p>
+      <div class="actions rise" style="--d:3">
+        <a class="btn btn-primary" href="#work">See selected work</a>
+        <a class="btn btn-ghost" href="mailto:vinaybhaskarbonam@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <aside class="ledger rise" style="--d:3" aria-label="At a glance">
+      <p class="ledger-title">At a glance</p>
+      <dl>
+        <div class="ledger-row"><dt>product records a day, from one marketplace pipeline</dt><dd>400K</dd></div>
+        <div class="ledger-row"><dt>requests a minute at peak on a real-time API</dt><dd>1,200</dd></div>
+        <div class="ledger-row"><dt>cut from the cloud bill, held for 12 months</dt><dd>65%</dd></div>
+        <div class="ledger-row"><dt>stores mapped on six quick-commerce platforms</dt><dd>7,100+</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">01</span> Selected work</p>
+      <h2>Six projects from production.</h2>
+      <p class="section-lede">All from my work at Gamyam Infotech. Clients and platforms are described, not named.</p>
+    </header>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">01</span> Data extraction platform</p>
+        <h3>A marketplace pipeline that delivers 400,000 products a day</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>A client needed fresh product data from a large Korean e-commerce marketplace every day, and single lookups on demand. I built both paths from scratch with guidance from a senior engineer. The design became the pattern for the team's later projects.</p>
+          <ul class="points">
+            <li>A control plane in Django and Celery imports the day's product IDs, removes duplicates, releases 400 to 500 jobs a minute, re-queues failures, and exports results on schedule.</li>
+            <li>A real-time API in FastAPI behind API Gateway handles 800 to 1,200 requests a minute and answers within 15 seconds.</li>
+            <li>Health checks post to Slack when the success rate drops or the queue backs up. Grafana shows every stage.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>Python</li><li>Django</li><li>Celery</li><li>FastAPI</li><li>AWS Lambda</li><li>SQS</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Grafana</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">How the data moves</p>
+          <ol class="flow">
+            <li><b>Product IDs arrive</b><span>Client's daily list lands in S3</span></li>
+            <li><b>Control plane</b><span>Django and Celery schedule every job</span></li>
+            <li><b>Queues</b><span>SQS spreads the load evenly</span></li>
+            <li><b>Workers</b><span>AWS Lambda fetches each product</span></li>
+            <li><b>Delivery</b><span>Raw data to MongoDB, clean files to S3</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>batch a day</dt><dd>300K</dd></div>
+            <div><dt>real-time a day</dt><dd>100K</dd></div>
+            <div><dt>response</dt><dd>&lt;15 s</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">02</span> Asynchronous API</p>
+        <h3>An on-demand data API with a five-minute promise</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>A data provider needed product data from a mobile-first marketplace in nine regions, returned through an API within five minutes of each request. The workers are real Android phones and browser profiles in our office, so the scheduler has to know which ones are healthy.</p>
+          <ul class="points">
+            <li>The scheduler picks a queue for each job by capacity and recent success rate, and claims a device atomically so two jobs never share a phone.</li>
+            <li>I traced an 11% wrong-record rate to mismatched responses and fixed it by checking every record against item ID, shop ID, and device IP.</li>
+            <li>A circuit breaker pauses a device and region when it stops returning data. An internal portal with live phone screens lets an operator clear it and put it back.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>Python</li><li>Django</li><li>SQS</li><li>PostgreSQL</li><li>Redis TimeSeries</li><li>ADB</li><li>mitmproxy</li><li>ZeroMQ</li><li>Playwright</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">How a request is served</p>
+          <ol class="flow">
+            <li><b>Client request</b><span>POST a product, get a job ID</span></li>
+            <li><b>Scheduler</b><span>Chooses the healthiest queue per region</span></li>
+            <li><b>Device farm</b><span>Phones and browser profiles collect the data</span></li>
+            <li><b>Verification</b><span>Record matched to item, shop, and device</span></li>
+            <li><b>Result</b><span>Client reads it by job ID</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>jobs a minute</dt><dd>200</dd></div>
+            <div><dt>delivery promise</dt><dd>5 min</dd></div>
+            <div><dt>regions</dt><dd>9</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">03</span> Coverage mapping</p>
+        <h3>Finding 7,100 quick-commerce stores across India</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>Quick-commerce apps show different prices and stock in every neighbourhood, so the first question is where each store is. Nobody publishes that list. I found the stores by asking each platform which one serves each point on a grid of the whole country.</p>
+          <ul class="points">
+            <li>Built a one-kilometre grid of India with 2.97 million points and asked five platforms which store serves each point. The sixth was mapped by pincode. Every run resumes where it stopped.</li>
+            <li>Wrote catalogue and product crawlers for each store. A record's ID is a hash of its source, so a re-run never creates a duplicate.</li>
+            <li>The output feeds price, stock, discount, and assortment comparisons in Gamyam's own analytics product.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>Python</li><li>curl_cffi</li><li>MongoDB</li><li>Cron</li><li>Slack alerts</li><li>Proxmox VMs</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">From a grid to a daily feed</p>
+          <ol class="flow">
+            <li><b>Grid of India</b><span>One point every kilometre</span></li>
+            <li><b>Serviceability check</b><span>Which store serves this point?</span></li>
+            <li><b>Store list</b><span>Each store found once, with its area</span></li>
+            <li><b>Crawlers</b><span>Catalogue and product pages per store</span></li>
+            <li><b>Daily feed</b><span>Price, stock, and assortment by location</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>grid points</dt><dd>2.97M</dd></div>
+            <div><dt>stores found</dt><dd>7,100+</dd></div>
+            <div><dt>platforms</dt><dd>6</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">04</span> Cloud cost</p>
+        <h3>Cutting the cloud bill by 65%, and keeping it there</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>After a move to AWS Lambda, the monthly bill grew to more than four times its earlier level. The CEO gave me billing access and a target. I audited the whole account and found the cost was in the configuration, not in the workload.</p>
+          <ul class="points">
+            <li>Added the missing database indexes in every project.</li>
+            <li>Tuned Lambda memory, timeouts, and concurrency, and SQS batch sizes and polling.</li>
+            <li>Removed an unused NAT Gateway and VPC endpoints.</li>
+            <li>The bill has stayed at the lower level for 12 months. I have owned the AWS account since.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>AWS Cost Explorer</li><li>Lambda</li><li>SQS</li><li>RDS</li><li>VPC</li><li>PostgreSQL</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">Monthly bill, before and after</p>
+          <div class="bars" role="img" aria-label="Monthly cloud bill: 100 percent before the audit, 35 percent after it, held for 12 months.">
+            <div class="bar"><span class="bar-label">Before the audit</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val">100%</span></div>
+            <div class="bar bar-after"><span class="bar-label">After, held for 12 months</span><span class="bar-track"><span class="bar-fill" style="--w:35%"></span></span><span class="bar-val">35%</span></div>
+          </div>
+          <dl class="facts">
+            <div><dt>lower bill</dt><dd>65%</dd></div>
+            <div><dt>months held</dt><dd>12</dd></div>
+            <div><dt>growth before</dt><dd>4x</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">05</span> Infrastructure</p>
+        <h3>A private cloud on three servers, with its own serverless engine</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>I turned three refurbished Dell servers into a private cloud the team uses like a small AWS: a self-service portal for virtual machines, and a function service triggered by queue messages.</p>
+          <ul class="points">
+            <li>A three-node Proxmox cluster with ZFS replication every 15 minutes. When a host fails, its machines come back in about two minutes on the same IP.</li>
+            <li>A Django portal with staff sign-in. A new virtual machine is ready in about 30 seconds, and staff can resize it, stop it, or open a console on it.</li>
+            <li>A serverless engine on Firecracker microVMs, triggered by SQS, with a dead-letter queue after three failures and limits per function and per host.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>Proxmox VE</li><li>ZFS</li><li>Firecracker</li><li>Django</li><li>HTMX</li><li>PostgreSQL</li><li>Docker</li><li>Caddy</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">What sits on what</p>
+          <ol class="flow">
+            <li><b>Three Dell servers</b><span>264 vCPU and 768 GB of memory</span></li>
+            <li><b>Proxmox cluster</b><span>ZFS replication and automatic failover</span></li>
+            <li><b>Self-service portal</b><span>Virtual machines on request</span></li>
+            <li><b>Serverless engine</b><span>Functions started by queue messages</span></li>
+            <li><b>Workloads</b><span>Production scrapers run on the virtual machines</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>cold start</dt><dd>0.6 s</dd></div>
+            <div><dt>failover</dt><dd>2 min</dd></div>
+            <div><dt>new machine</dt><dd>30 s</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case">
+      <header class="case-head">
+        <p class="kicker"><span class="num">06</span> LLM system</p>
+        <h3>An assistant that answers recruiters from 110,000 candidate records</h3>
+      </header>
+      <div class="case-body">
+        <div class="case-text">
+          <p>A UK recruitment firm's team asks questions in plain English and gets answers from its CRM data. The assistant runs Claude on AWS Bedrock, writes read-only SQL against a PostgreSQL warehouse, and searches text by meaning. I own and maintain it in production.</p>
+          <ul class="points">
+            <li>Found a weekly data sync that had been silently skipped for five weeks, fixed it with recorded skips and retries, and backfilled the 325 missing records.</li>
+            <li>Added new candidate fields and filled them for all 110,000 records with a backfill that can stop and resume.</li>
+            <li>Maintain the prompts, schema context, and tool definitions, and check answers against fixed question sets. Tests grew from 391 to 402 with these changes.</li>
+          </ul>
+          <ul class="tags" aria-label="Technology used">
+            <li>Claude on AWS Bedrock</li><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>ChromaDB</li><li>React</li>
+          </ul>
+        </div>
+        <aside class="figure">
+          <p class="figure-title">How a question is answered</p>
+          <ol class="flow">
+            <li><b>Question</b><span>A recruiter asks in plain English</span></li>
+            <li><b>Agent loop</b><span>Claude decides which tool to call</span></li>
+            <li><b>Tools</b><span>Read-only SQL and semantic search</span></li>
+            <li><b>Warehouse</b><span>PostgreSQL, synced from the CRM</span></li>
+            <li><b>Answer</b><span>Streamed back, with a spreadsheet export</span></li>
+          </ol>
+          <dl class="facts">
+            <div><dt>candidates</dt><dd>110K</dd></div>
+            <div><dt>warehouse</dt><dd>9.3 GB</dd></div>
+            <div><dt>tests</dt><dd>402</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">02</span> Experience</p>
+      <h2>Where I have worked and studied.</h2>
+    </header>
+
+    <div class="timeline">
+      <article class="entry">
+        <p class="entry-date">Mar 2025 to present</p>
+        <div class="entry-body">
+          <h3>Software Engineer <span class="at">Gamyam Infotech Pvt. Ltd., Hyderabad</span></h3>
+          <p>Web and mobile data collection under Clymin, Gamyam's data brand, plus the company's cloud, servers, and office network.</p>
+          <ul class="points">
+            <li>Build and run scrapers for 10+ e-commerce, quick-commerce, and food-delivery sites and apps.</li>
+            <li>Own the AWS account: cost, domains, and networking.</li>
+            <li>Backfilled a 9.5 million record DynamoDB table in 2 to 4 hours instead of 18 to 27, using parallel segment scans.</li>
+            <li>Built the office network: three internet lines with failover, five VLANs, cameras on their own network, and VPN access by role.</li>
+            <li>Automated deployments with Ansible, Docker Compose and Swarm, and scripted image releases.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="entry-date">May to Aug 2024</p>
+        <div class="entry-body">
+          <h3>Artificial Intelligence Intern <span class="at">AIMER Society</span></h3>
+          <p>Built a YOLOv8 vehicle detection model and a visual question answering system with Hugging Face transformers.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <p class="entry-date">2021 to 2025</p>
+        <div class="entry-body">
+          <h3>B.Tech, Artificial Intelligence and Machine Learning <span class="at">Swarnandhra College of Engineering and Technology, Narasapur</span></h3>
+          <p>CGPA 8.3. Certificates in AWS Cloud Computing and Introduction to Cybersecurity from Eduskills Foundation.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">03</span> Skills</p>
+      <h2>Tools I use in production.</h2>
+      <p class="section-lede">Only what the projects above were built with.</p>
+    </header>
+
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Data extraction</h3>
+        <p>Python, requests, curl_cffi, Playwright, Selenium, BeautifulSoup, pandas, mitmproxy, ADB, Frida, anti-detect browsers, proxy management</p>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <p>Django, Celery, FastAPI, Flask, REST APIs, job queues with retries, SLAs, and idempotent runs</p>
+      </div>
+      <div class="skill-group">
+        <h3>AWS</h3>
+        <p>Lambda, SQS, S3, EC2, RDS, DynamoDB, API Gateway, IAM, VPC, cost control</p>
+      </div>
+      <div class="skill-group">
+        <h3>Databases</h3>
+        <p>PostgreSQL, MongoDB, Redis and Redis TimeSeries, DynamoDB, ChromaDB</p>
+      </div>
+      <div class="skill-group">
+        <h3>Infrastructure</h3>
+        <p>Docker, Ansible, Nginx, Caddy, Linux, Proxmox, ZFS, Firecracker, VLANs, multi-WAN routing, OpenVPN</p>
+      </div>
+      <div class="skill-group">
+        <h3>LLM and monitoring</h3>
+        <p>Claude on AWS Bedrock, tool use, text-to-SQL, retrieval with ChromaDB, Grafana dashboards, Slack alerts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow"><span class="num">04</span> About</p>
+      <h2>I like the part after launch.</h2>
+    </header>
+
+    <div class="about">
+      <div class="about-text">
+        <p class="big">I joined Gamyam Infotech in March 2025 and learned the work in order: API scraping first, then browser automation, then mobile apps. Within the year I was designing the systems, not only writing the scrapers.</p>
+        <p>What I enjoy most is what happens once a system is live: watching the dashboards, finding out why a number is wrong, and fixing the cause so it stays fixed. That habit is how I came to own the AWS account, the private cloud, and the office network as well.</p>
+        <p>I studied Artificial Intelligence and Machine Learning at Swarnandhra College of Engineering and Technology. I live in Hyderabad and speak English and Telugu.</p>
+      </div>
+      <ol class="habits" aria-label="How I work">
+        <li>
+          <h3>Monitor everything</h3>
+          <p>Grafana dashboards and Slack alerts on every pipeline, so a stall or a backlog is seen in minutes.</p>
+        </li>
+        <li>
+          <h3>Fix the cause</h3>
+          <p>A wrong-record rate of 11%, a sync skipped for five weeks, a cloud bill that had grown fourfold: each one traced to its source.</p>
+        </li>
+        <li>
+          <h3>Write it down</h3>
+          <p>Setup guides, build logs, and handover notes for the cloud, the network, and the LLM assistant, so others can run them.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow"><span class="num">05</span> Contact</p>
+        <h2>Have data that must arrive every day? Write to me.</h2>
+      </div>
+      <div class="contact-side">
+        <p class="contact-lede">For data extraction, backend systems, or cloud cost work, email me.</p>
+        <a class="mail" href="mailto:vinaybhaskarbonam@gmail.com">vinaybhaskarbonam@gmail.com</a>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/vinay-bhaskar-bonam" rel="noopener">LinkedIn</a></li>
+          <li>Hyderabad, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="colophon">
+      <p>&copy; <span id="year">2026</span> Vinay Bhaskar Bonam</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
